@@ -1,7 +1,7 @@
-import HeroSection from "../Components/HeroSection"
-import CategoryCards from "../Components/CategoryCards"
-import CategorySection from "../Components/CategorySection"
-const Home = ({allProducts, addToCart, cartquantity}) => {
+import HeroSection from "../components/home/HeroSection"
+import CategoryCards from "../components/home/CategoryCards"
+import CategorySection from "../components/home/CategorySection"
+const Home = ({allProducts, addToCart}) => {
     return(
         <>
             <CategoryCards/>

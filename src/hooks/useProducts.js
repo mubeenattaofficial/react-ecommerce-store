@@ -8,7 +8,13 @@ const useProducts = () => {
     const [product, setProduct] = useState([]);
     const [categories, setCategories] = useState([]);
 
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState(null)
+    const [categoryError, setCategoryError] = useState(null);
+
     useEffect(() => {
+        setIsLoading(true);
+        setError(null)
         let url;
         const controller = new AbortController();
 
@@ -19,7 +25,7 @@ const useProducts = () => {
             url = `https://dummyjson.com/products/category/${category}`;
         }
         else {
-            url = 'https://dummyjson.com/products';
+            url = 'https://dummyjson.com/products/';
         }
 
         if (sort === "lowToHigh") {
@@ -30,25 +36,49 @@ const useProducts = () => {
         }
 
         fetch(url, { signal: controller.signal })
-            .then(res => res.json())
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error("Something went wrong");
+                }
+                return res.json();
+            })
             .then(data => setProduct(data.products))
             .catch(err => {
                 if (err.name !== "AbortError") {
                     console.error(err);
+                    setError(err.message);
+                }
+            })
+            .finally(() => {
+                if (!controller.signal.aborted) {
+                    setIsLoading(false);
                 }
             });
 
         return () => controller.abort();
 
+
     }, [search, category, sort]);
 
     useEffect(() => {
+        setCategoryError(null);
         fetch('https://dummyjson.com/products/categories')
-            .then(res => res.json())
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error("Something went wrong");
+                }
+                return res.json();
+            })
             .then(data => {
                 setCategories(data);
             })
+            .catch(err => {
+                console.error(err);
+                setCategoryError(err.message);
+            })
     }, []);
+
+
 
     return {
         search,
@@ -58,7 +88,10 @@ const useProducts = () => {
         sort,
         setSort,
         product,
-        categories
+        categories,
+        isLoading,
+        error,
+        categoryError
     }
 }
 

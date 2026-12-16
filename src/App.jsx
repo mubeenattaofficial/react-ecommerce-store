@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react"
-import ProductsPage from "./Pages/ProductsPage";
-import CartPage from "./Pages/CartPage";
-import Navbar from "./Components/Navbar";
-import Home from "./Pages/Home";
-import About from "./Pages/About"
-import CheckoutForm from "./Components/CheckoutForm"
+import ProductsPage from "./pages/ProductsPage";
+import CartPage from "./pages/CartPage";
+import Navbar from "./components/common/Navbar";
+import Home from "./pages/Home";
+import About from "./pages/About"
+import CheckoutForm from "./components/checkout/CheckoutForm"
 import useCart from "./hooks/useCart";
 import useProducts from "./hooks/useProducts";
 import { Route, Routes } from "react-router";
@@ -32,7 +32,10 @@ const App = () => {
         sort,
         setSort,
         product,
-        categories
+        categories,
+        isLoading,
+        error,
+        categoryError
     } = useProducts();
 
     const [allProducts, setAllProducts] = useState([]);
@@ -93,6 +96,9 @@ const App = () => {
                         sort={sort}
                         setSort={setSort}
                         categories={categories}
+                        isLoading={isLoading}
+                        error={error}
+                        categoryError={categoryError}
                     />
                 } />
 

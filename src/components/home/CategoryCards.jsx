@@ -1,8 +1,8 @@
 import "./CategoryCards.css";
 
-import CardFurniture from "../assets/CardFurniture.jfif"
-import CardBeauty from "../assets/CardBeauty.jfif";
-import CardKitchen from "../assets/CardKitchen.jfif";
+import CardFurniture from "../../assets/images/CardFurniture.jfif"
+import CardBeauty from "../../assets/images/CardBeauty.jfif";
+import CardKitchen from "../../assets/images/CardKitchen.jfif";
 
 const categories = [
     {

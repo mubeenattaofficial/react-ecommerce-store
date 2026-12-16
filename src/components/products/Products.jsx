@@ -1,16 +1,22 @@
 
-const Products = ({ addToCart, products, search, setSearch, category, setCategory, sort, setSort, categories }) => {
+const Products = ({ addToCart, products, search, setSearch, category, setCategory, sort, setSort, categories, isLoading, error, categoryError }) => {
 
     return (
         <>
             {/* <h3 className="container text-center fs-1 py-3 fw-bolder bg-dark text-light">Our Products</h3> */}
             <div className="m-3 position-relative d-flex flex-wrap align-items-center gap-2">
+
+                {/* Search Input */}
                 <i className="bi bi-search position-absolute top-50 start-20 translate-middle-y ms-3"></i>
+
                 <input
                     type="text"
                     placeholder="  Search products... "
                     value={search}
-                    onChange={(e) => { setSearch(e.target.value), setCategory("all") }}
+                    onChange={(e) => {
+                        setSearch(e.target.value);
+                        setCategory("all");
+                    }}
                     className="ps-5 pe-3 py-2 rounded-pill"
                     style={{
                         width: "300px",
@@ -19,28 +25,63 @@ const Products = ({ addToCart, products, search, setSearch, category, setCategor
                         outline: "none"
                     }}
                 />
+
                 <div className="d-flex flex-wrap gap-2">
 
-                    <select value={category} onChange={(e) => { setCategory(e.target.value), setSearch("") }} className="form-select border-2 border-black rounded-pill" style={{ width: "200px", maxWidth: "100%" }}>
+                    {/* Category Dropdown */}
+                    <select
+                        value={category}
+                        onChange={(e) => {
+                            setCategory(e.target.value);
+                            setSearch("");
+                        }}
+                        className="form-select border-2 border-black rounded-pill"
+                        style={{ width: "200px", maxWidth: "100%" }}
+                    >
                         <option value="all">All Categories</option>
-                        {categories.map((category) => (
-                            <option key={category.slug} value={category.slug}>{category.name}</option>
-                        ))}
 
+                        {categoryError ? (
+                            <option disabled value="error">
+                                Categories unavailable
+                            </option>
+                        ) : (
+                            categories.map((category) => (
+                                <option key={category.slug} value={category.slug}>
+                                    {category.name}
+                                </option>
+                            ))
+                        )}
                     </select>
 
-                    <select value={sort} onChange={(e) => { setSort(e.target.value) }} className="form-select border-2 border-black rounded-pill" style={{ width: "200px", maxWidth: "100%" }}>
+                    {/* Sort Dropdown */}
+                    <select
+                        value={sort}
+                        onChange={(e) => setSort(e.target.value)}
+                        className="form-select border-2 border-black rounded-pill"
+                        style={{ width: "200px", maxWidth: "100%" }}
+                    >
                         <option value="default">Default Pricing</option>
                         <option value="lowToHigh">Low to High Pricing</option>
                         <option value="highToLow">High to Low Pricing</option>
                     </select>
+
                 </div>
             </div>
 
 
             {
-                products.length > 0 ?
 
+                isLoading ? (
+                    <div className="d-flex justify-content-center align-items-center py-5">
+                        <div className="spinner-border text-dark" role="status">
+                            <span className="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                ) : error ? (
+                    <div className="alert alert-danger text-center mt-4">
+                        {error}
+                    </div>
+                ) : products.length > 0 ? (
                     <div className="container py-4" style={{ backgroundColor: "#f5f5f5" }}>
                         <div className="row g-3">
 
@@ -103,10 +144,12 @@ const Products = ({ addToCart, products, search, setSearch, category, setCategor
                             ))}
 
                         </div>
-                    </div> :
+                    </div>
+                ) : (
                     <div className="text-center pt-5 my-5 fs-3">
                         Product Not Found...
                     </div>
+                )
             }
 
         </>

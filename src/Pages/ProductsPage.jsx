@@ -1,7 +1,7 @@
-import Products from "../Components/Products";
+import Products from "../components/products/Products";
 
 
-const ProductsPage = ({ addToCart, products, search, setSearch, category, setCategory, sort, setSort, categories }) => {
+const ProductsPage = ({ addToCart, products, search, setSearch, category, setCategory, sort, setSort, categories, isLoading, error, categoryError }) => {
     return (
         <>
             <Products
@@ -15,6 +15,9 @@ const ProductsPage = ({ addToCart, products, search, setSearch, category, setCat
                 sort={sort}
                 setSort={setSort}
                 categories={categories}
+                isLoading={isLoading}
+                error={error}
+                categoryError={categoryError}
 
             />
         </>

@@ -4,9 +4,9 @@ import "./HeroSection.css";
 
 // Image imports (folder: src/projectImages)
 
-import furnitureImg from "../assets/Furniture.jpg";
-import beautyImg from "../assets/Beauty.jpg";
-import electronicsImg from "../assets/Gagdets.jpg";
+import furnitureImg from "../../assets/images/Furniture.jpg";
+import beautyImg from "../../assets/images/Beauty.jpg";
+import electronicsImg from "../../assets/images/Gagdets.jpg";
 
 // All slide data in one array, so the JSX below stays short (3 slides for now)
 const slides = [

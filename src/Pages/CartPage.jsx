@@ -1,4 +1,4 @@
-import Cart from "../Components/Cart";
+import Cart from "../components/cart/Cart";
 
 const CartPage = ({ cart, incrementCount, decrementCount, total, removeProduct, clearCart, cartQuantity }) => {
     return (

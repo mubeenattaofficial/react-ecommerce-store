@@ -1,6 +1,6 @@
 
 import { useRef } from "react";
-import ProductCard from "./ProductCard";
+import ProductCard from "../products/ProductCard";
 
 const CategoryRow = ({ title, products, addToCart, slug }) => {
     const scrollRef = useRef(null);
